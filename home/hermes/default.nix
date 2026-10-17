@@ -1,7 +1,42 @@
 { config, pkgs, inputs, ... }:
 
+let
+  graphifyBase = pkgs.graphify;
+  graphifyPython = pkgs.python3Packages.python;
+  graphifyPythonPath = pkgs.lib.makeSearchPath graphifyPython.sitePackages (
+    [ graphifyBase ]
+    ++ pkgs.python3Packages.requiredPythonModules graphifyBase.propagatedBuildInputs
+  );
+  graphifySite = "${graphifyBase}/${graphifyPython.sitePackages}/graphify";
+  graphifyLauncher = pkgs.writeShellScriptBin "graphify" ''
+    export PYTHONPATH="${graphifyPythonPath}''${PYTHONPATH:+:$PYTHONPATH}"
+    exec ${graphifyBase}/bin/graphify "$@"
+  '';
+  graphifyMcpLauncher = pkgs.writeShellScriptBin "graphify-mcp" ''
+    export PYTHONPATH="${graphifyPythonPath}''${PYTHONPATH:+:$PYTHONPATH}"
+    exec ${graphifyBase}/bin/graphify-mcp "$@"
+  '';
+  graphify = pkgs.symlinkJoin {
+    name = "graphify-${graphifyBase.version}-hermes";
+    paths = [ graphifyLauncher graphifyMcpLauncher ];
+  };
+in
 {
   imports = [ inputs.hermes-agent.homeManagerModules.default ];
+
+  # Install Graphify through the pinned nixpkgs package instead of the
+  # imperative upstream installer. The wrapper preserves the complete Nix
+  # Python path when Graphify re-execs itself with `python -m graphify`.
+  # Its skill is linked into this Hermes profile so every new session
+  # discovers it automatically.
+  home.packages = [ graphify ];
+
+  home.file = {
+    ".hermes/profiles/matuz/skills/graphify/SKILL.md".source =
+      "${graphifySite}/skill-claw.md";
+    ".hermes/profiles/matuz/skills/graphify/references".source =
+      "${graphifySite}/skills/claw/references";
+  };
 
   programs.hermes-agent = {
     enable = true;

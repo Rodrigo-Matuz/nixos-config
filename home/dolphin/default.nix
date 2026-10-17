@@ -1,8 +1,18 @@
-{ config, pkgs, ... }:
+{ lib, pkgs, ... }:
 
+let
+  dolphin = pkgs.kdePackages.dolphin.overrideAttrs (old: {
+    # Qt Multimedia resolves PipeWire with dlopen(), so its library directory
+    # must be available to Dolphin at runtime.
+    qtWrapperArgs = (old.qtWrapperArgs or []) ++ [
+      "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ pkgs.pipewire ]}"
+    ];
+  });
+in
 {
   home.packages = [
-    pkgs.kdePackages.dolphin
+    dolphin
+    pkgs.kdePackages.kio-admin
     pkgs.kdePackages.ark
     pkgs.kdePackages.ffmpegthumbs
     pkgs.kdePackages.kdegraphics-thumbnailers

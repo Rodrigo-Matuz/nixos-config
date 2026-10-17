@@ -35,6 +35,11 @@ in
 
       environment = {
         USE_LAYER_SHELL = "1";
+
+        # Vicinae 0.29.0 aborts when its Qt Quick OpenGL backend cannot
+        # create an EGL context on this Wayland session. Keep the launcher
+        # usable with Qt's software scene-graph backend instead.
+        QT_QUICK_BACKEND = "software";
       };
     };
   };

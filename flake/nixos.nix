@@ -8,6 +8,7 @@
       specialArgs = { inherit inputs; };
       modules = [
         ../configuration.nix
+        inputs.vicinae.nixosModules.default
         inputs.sops-nix.nixosModules.sops
         ../secrets.nix
         inputs.home-manager.nixosModules.home-manager

@@ -20,6 +20,14 @@ in
     inputs.equibop.packages.${pkgs.system}.default
   ];
 
+  wayland.windowManager.hyprland.extraLuaFiles = {
+    "apps/equibop" = {
+      content = ./equibop.lua;
+      autoLoad = true;
+    };
+  };
+
+
   # Seed a writable settings file once. Existing Equibop settings are never
   # overwritten by Home Manager activation.
   home.activation.seedCaelestiaEquibopSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] ''

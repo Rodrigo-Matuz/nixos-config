@@ -30,6 +30,14 @@ let
   '';
 in
 {
+  # Fantasy-blue-dark inherits Numix-Circle, which inherits the Adwaita themes.
+  home.packages = [
+    pkgs.adwaita-icon-theme
+    pkgs.adwaita-icon-theme-legacy
+    pkgs.numix-icon-theme-circle
+    pkgs.yaru-theme
+  ];
+
   # Shared palette with Dolphin; GTK 3 inherits Adwaita widget behavior.
   # GTK 4/libadwaita supports only partial CSS theming.
   gtk = {
