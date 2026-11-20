@@ -1,9 +1,9 @@
 { config, inputs, lib, pkgs, ... }:
 
 let
-  # Equibop stores its Equicord settings under ~/.config/Equibop rather than
-  # Vesktop's ~/.config/vesktop directory.
-  settings = config.programs.vesktop.vencord.settings;
+  # Equibop stores its Equicord settings under ~/.config/Equibop. Keep its
+  # Caelestia voice plugin enabled without importing the Vesktop module.
+  settings = { };
   seed = pkgs.writeText "caelestia-equibop-initial-settings.json" (builtins.toJSON (
     settings // {
       plugins = (settings.plugins or { }) // {
