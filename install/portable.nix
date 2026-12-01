@@ -86,11 +86,11 @@ in
     matuz.git.authorEmail = selection.gitAuthorEmail;
   } // lib.optionalAttrs (enabled "hyprland") {
     # One monitor chosen in the installer; anything else is placed
-    # automatically. Add more rules later in matuz.hyprland.monitors.
-    matuz.hyprland.monitors = lib.optional (selection.monitor != null) {
-      name = selection.monitor;
-      position = "0x0";
-    };
+    # automatically. With no choice, the module default (DP-1 and DP-2 side by
+    # side when present) applies. Add more rules later in matuz.hyprland.monitors.
+    matuz.hyprland.monitors = lib.mkIf (selection.monitor != null) [
+      { name = selection.monitor; position = "0x0"; }
+    ];
   } // lib.optionalAttrs (enabled "firefox") {
     matuz.firefox.useWorkstationDefaults = false;
   } // lib.optionalAttrs (enabled "zsh" && !(enabled "hyprland")) {
