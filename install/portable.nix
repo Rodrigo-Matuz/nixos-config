@@ -73,6 +73,8 @@ in
   # overlays without coupling the portable system profile to every feature.
   home-manager.useGlobalPkgs = false;
   home-manager.useUserPackages = true;
+  # Existing files are renamed to `<name>.hm-backup` instead of aborting.
+  home-manager.backupFileExtension = "hm-backup";
   home-manager.extraSpecialArgs = { inherit inputs; };
   home-manager.users.${selection.username} = {
     imports = homeImports;

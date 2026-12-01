@@ -15,6 +15,10 @@
   # Home Manager configuration for the main user.
   home-manager.users.matuz = import ./home/matuz.nix;
 
+  # If a real file sits where Home Manager wants a link, rename it to
+  # `<name>.hm-backup` instead of aborting the switch.
+  home-manager.backupFileExtension = "hm-backup";
+
 
   # ============================================================================
   # Bootloader
