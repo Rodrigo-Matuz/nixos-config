@@ -183,9 +183,12 @@
   # Audio
   # ============================================================================
 
-  # PipeWire is enabled by its own defaults; rtkit lets it request realtime
-  # scheduling, which avoids audio crackling under load.
-  security.rtkit.enable = true;
+  # PipeWire is enabled by its own defaults. Do NOT enable rtkit here: with it
+  # present, the PipeWire client inside Quickshell (Caelestia) is granted a
+  # realtime thread and the process is then SIGKILLed within seconds
+  # (caelestia.service: code=killed, status=9/KILL), restarting the shell in a
+  # loop. See the audit notes in the git history for the evidence.
+  security.rtkit.enable = false;
 
 
   # ============================================================================
