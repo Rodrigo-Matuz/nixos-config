@@ -11,6 +11,10 @@ hermes model
 hermes setup
 ```
 
+Claude (Anthropic) is the main model provider. Sign in with
+`hermes auth add anthropic --type oauth`, or put `ANTHROPIC_API_KEY` in the
+encrypted env file.
+
 Authentication files, sessions, `.env` files, and profile archives belong
 outside Git. The optional encrypted setup is documented in
 [`../../secrets/README.md`](../../secrets/README.md).

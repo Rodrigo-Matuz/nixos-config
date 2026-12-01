@@ -53,20 +53,18 @@ in
     };
 
     settings = {
+      # Claude via Hermes' native Anthropic provider. Authenticate once with
+      # `hermes auth add anthropic --type oauth` (Claude subscription) or set
+      # ANTHROPIC_API_KEY in the encrypted env file.
       model = {
-        provider = "openai-codex";
-
-        # Pode trocar pelo modelo que quiser usar.
-        default = "gpt-5.6";
+        provider = "anthropic";
+        default = "claude-opus-5-5";
       };
 
       auth = {
-        # Recomendo false se você também usa o Codex CLI.
-        # Evita Hermes e Codex brigando pelo mesmo refresh token.
+        # Não reaproveita o login do Claude Code (~/.claude); evita Hermes e
+        # Claude Code brigando pelo mesmo refresh token.
         adopt_external_logins = false;
-
-        # Opcional: usa OAuth normal pelo navegador.
-        codex_login_flow = "browser";
       };
 
       agent = {
