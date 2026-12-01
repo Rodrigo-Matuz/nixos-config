@@ -84,6 +84,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    jerry = {
+      url = "github:justchokingaround/jerry";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+    };
+
     equibop = {
       url = "github:Rodrigo-Matuz/Equibop";
       inputs.caelestia-shell.follows = "caelestia-shell";

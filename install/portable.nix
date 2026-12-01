@@ -85,7 +85,12 @@ in
     matuz.git.authorName = selection.gitAuthorName;
     matuz.git.authorEmail = selection.gitAuthorEmail;
   } // lib.optionalAttrs (enabled "hyprland") {
-    matuz.hyprland.includeMonitorLayout = false;
+    # One monitor chosen in the installer; anything else is placed
+    # automatically. Add more rules later in matuz.hyprland.monitors.
+    matuz.hyprland.monitors = lib.optional (selection.monitor != null) {
+      name = selection.monitor;
+      position = "0x0";
+    };
   } // lib.optionalAttrs (enabled "firefox") {
     matuz.firefox.useWorkstationDefaults = false;
   } // lib.optionalAttrs (enabled "zsh" && !(enabled "hyprland")) {

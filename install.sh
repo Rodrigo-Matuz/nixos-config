@@ -284,6 +284,16 @@ if has_choice caelestia && ! has_choice hyprland; then
   selected_home+=(hyprland)
   printf 'Added Hyprland: Caelestia needs a graphical session.\n'
 fi
+# Hyprland: one explicit monitor; every other output is placed automatically.
+monitor_expr=null
+if has_choice hyprland; then
+  ask 'Primary monitor name, e.g. DP-1 or eDP-1 (Enter = detect automatically)' ''
+  monitor=$REPLY
+  if [[ -n $monitor ]]; then
+    [[ $monitor =~ ^[A-Za-z0-9._-]+$ ]] || fail 'Monitor names contain only letters, digits, dot, underscore, and hyphen'
+    monitor_expr="\"$monitor\""
+  fi
+fi
 # Do not source cloned shell code during preview before its build confirmation.
 partition_owner_uid=null
 if [[ $mode != preview ]]; then
@@ -300,8 +310,8 @@ printf '%s\n' 'Note: Hyprland, Caelestia, OBS, Steam, Git, and Hermes modules co
   if ((${#selected_home[@]})); then printf '"%s" ' "${selected_home[@]}"; fi
   printf '];\n  systemModules = [ '
   if ((${#selected_system[@]})); then printf '"%s" ' "${selected_system[@]}"; fi
-  printf '];\n  autoLogin = %s;\n  gitAuthorName = %s;\n  gitAuthorEmail = %s;\n  partitionOwnerUid = %s;\n}\n' \
-    "$auto_login" "$git_name_expr" "$git_email_expr" "$partition_owner_uid"
+  printf '];\n  autoLogin = %s;\n  gitAuthorName = %s;\n  gitAuthorEmail = %s;\n  partitionOwnerUid = %s;\n  monitor = %s;\n}\n' \
+    "$auto_login" "$git_name_expr" "$git_email_expr" "$partition_owner_uid" "$monitor_expr"
 } > "$repo/install/selection.nix"
 
 if [[ $mode == preview ]]; then

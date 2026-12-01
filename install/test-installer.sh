@@ -154,7 +154,7 @@ printf -v cmd '%q ' env "HOME=$tmp/home-wallpaper" \
   "XDG_DATA_HOME=$tmp/home-wallpaper/.local/share" "PATH=$tmp/bin:$PATH" \
   "MOCK_LOG=$tmp/wallpaper-commands.log" \
   bash "$repo/install.sh" --mode preview --repo "$tmp/fixture"
-if ! printf 'guest\n\n\n\n%s\n\nYES\n' "$wallpaper_index" | script -q -e -c "$cmd" /dev/null > "$tmp/wallpaper-output.log" 2>&1; then
+if ! printf 'guest\n\n\n\n%s\n\n\nYES\n' "$wallpaper_index" | script -q -e -c "$cmd" /dev/null > "$tmp/wallpaper-output.log" 2>&1; then
   printf 'FAIL: preview with Wallpaper Picker selected did not build\n' >&2
   sed -n '1,35p' "$tmp/wallpaper-output.log" >&2
   exit 1

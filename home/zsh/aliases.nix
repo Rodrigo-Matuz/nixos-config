@@ -14,7 +14,6 @@
     cat = "bat";
     cls = "clear";
     task = "btop";
-    tm = "tmux";
     img = "kitten icat";
     ff = "fastfetch -l ~/.config/fastfetch/logo.txt";
     sdedit = "sudoedit";
@@ -22,8 +21,6 @@
     # -------------------------------------------------------------------------
     # Media
     # -------------------------------------------------------------------------
-    mp = "musikcube";
-
     yt-audio =
       "yt-dlp -f bestaudio --extract-audio --audio-format 'opus' --audio-quality 0 --add-metadata";
 
@@ -36,7 +33,7 @@
     # -------------------------------------------------------------------------
     # Applications
     # -------------------------------------------------------------------------
-    ani = "jerry --rofi";
+    ani = "jerry";
     code = "codium";
   };
 }

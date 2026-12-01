@@ -10,4 +10,5 @@
   gitAuthorName = null;
   gitAuthorEmail = null;
   partitionOwnerUid = null; # set only for explicit data-mount selections
+  monitor = null; # primary output name (for example "DP-1"); null = automatic
 }

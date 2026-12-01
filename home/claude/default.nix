@@ -20,8 +20,11 @@
 
     # ~/.claude/settings.json
     settings = {
-      model = "opus";
-      includeCoAuthoredBy = true;
+      # Capable and cheap enough for everyday work. Switch per session with
+      # /model opus when a task needs deeper reasoning.
+      model = "sonnet";
+      # Commit and PR attribution is left at Claude Code's default. The old
+      # `includeCoAuthoredBy` key is deprecated in favour of `attribution`.
       permissions = {
         allow = [
           "Bash(git status)"

@@ -311,4 +311,3 @@ hl.bind(
 
 -- bind = CTRL ALT, right, workspace, +1
 -- bind = CTRL ALT, left, workspace, -1
--- bind = SUPER, M, exec, pavucontrol-qt

@@ -30,7 +30,7 @@ module (should your Home Manager version have one).
 ## Customization
 
 Set `my.claude.enable = false` to disable it without removing the files. Override
-any option in `default.nix` — for example, replace `opus` with a different
+any option in `default.nix` — for example, replace `sonnet` with a different
 default model, or drop the `claude` shell alias by setting `shellAlias = null;`
 inside the `my.claude` block.
 

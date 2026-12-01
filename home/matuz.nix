@@ -13,6 +13,18 @@
   matuz.git.authorName = "Rodrig-Matuz";
   matuz.git.authorEmail = "rodrigosantoslima1311@gmail.com";
 
+  # Monitors: DP-1 left, DP-2 right, and the vertical HDMI-A-1 to the right of
+  # everything when it is plugged in. Rules for unplugged outputs are ignored,
+  # and any other output falls back to automatic placement.
+  matuz.hyprland = {
+    monitors = [
+      { name = "DP-1"; mode = "1920x1080@60Hz"; position = "0x0"; }
+      { name = "DP-2"; mode = "1920x1080@120Hz"; position = "1925x0"; }
+      { name = "HDMI-A-1"; mode = "1920x1080@60Hz"; position = "auto-right"; transform = 3; }
+    ];
+    includeWorkspaceRules = true;
+  };
+
   # Home
   home.username = "matuz";
   home.homeDirectory = "/home/matuz";
