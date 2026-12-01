@@ -19,7 +19,7 @@ hl.env("XDG_DEFAULT_FILE_MANAGER", "dolphin")
 
 -- Applications
 hl.env("VISUAL", "nvim")
-hl.env("BROWSER", "vivaldi")
+hl.env("BROWSER", "firefox")
 hl.env("TERMINAL", "kitty")
 hl.env("SUDO_EDITOR", "nvim")
 

@@ -32,7 +32,11 @@
 
     vicinae.url = "github:vicinaehq/vicinae";
 
-    ytm-player.url = "github:peternaame-boop/ytm-player";
+    # Only used by the optional `noctalia` module (portable installer).
+    noctalia = {
+      url = "github:noctalia-dev/noctalia-shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";

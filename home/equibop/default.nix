@@ -17,7 +17,7 @@ let
 in
 {
   home.packages = [
-    inputs.equibop.packages.${pkgs.system}.default
+    inputs.equibop.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   wayland.windowManager.hyprland.extraLuaFiles = {

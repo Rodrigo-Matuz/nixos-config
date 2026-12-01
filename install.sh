@@ -170,7 +170,7 @@ printf 'Fetching dotfiles from %s...\n' "$repo_url"
 "${clone[@]}" || fail "Could not clone $repo_url (the dotfiles repo may not be public yet; use --repo URL for a test checkout)"
 repo="$stage/repo"
 revision=$(git -C "$repo" rev-parse --verify HEAD) || fail 'Could not identify cloned revision'
-[[ -z $expected_revision || ${revision,,} == ${expected_revision,,} ]] || fail "Clone revision $revision does not match --expect-revision $expected_revision"
+[[ -z $expected_revision || ${revision,,} == "${expected_revision,,}" ]] || fail "Clone revision $revision does not match --expect-revision $expected_revision"
 printf 'Source: %s\nRevision: %s\n' "$repo_url" "$revision"
 [[ -s $repo/flake.nix && -s $repo/flake.lock && -s $repo/install/portable.nix && -s $repo/install/selection.nix && -s $repo/install/partitions.nix && -s $repo/install/partitions.sh ]] || fail 'Repository is missing the installer flake files'
 

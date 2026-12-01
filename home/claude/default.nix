@@ -44,7 +44,7 @@
     # ~/.claude/commands/<name>.md
     commands = {
       nix-check = ''
-        Run \`nix flake check\` in the current directory and explain any failures.
+        Run `nix flake check` in the current directory and explain any failures.
       '';
     };
   };

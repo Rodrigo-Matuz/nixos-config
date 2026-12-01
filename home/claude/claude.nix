@@ -31,7 +31,7 @@ in
     };
 
     settings = lib.mkOption {
-      type = json.type;
+      inherit (json) type;
       default = { };
       description = ''
         Contents of ~/.claude/settings.json. Leave empty to let Claude Code
@@ -74,29 +74,31 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ cfg.package ] ++ cfg.extraPackages;
+    home = {
+      packages = [ cfg.package ] ++ cfg.extraPackages;
 
-    home.sessionVariables = lib.mkIf cfg.disableAutoUpdater {
-      DISABLE_AUTOUPDATER = "1";
+      sessionVariables = lib.mkIf cfg.disableAutoUpdater {
+        DISABLE_AUTOUPDATER = "1";
+      };
+
+      shellAliases = lib.mkIf (cfg.shellAlias != null) {
+        ${cfg.shellAlias} = "claude";
+      };
+
+      file =
+        lib.optionalAttrs (cfg.settings != { }) {
+          ".claude/settings.json".source =
+            json.generate "claude-settings.json" cfg.settings;
+        }
+        // lib.optionalAttrs (cfg.memory != null) {
+          ".claude/CLAUDE.md".text = cfg.memory;
+        }
+        // lib.mapAttrs' (name: text:
+          lib.nameValuePair ".claude/commands/${name}.md" { inherit text; })
+          cfg.commands
+        // lib.mapAttrs' (name: text:
+          lib.nameValuePair ".claude/agents/${name}.md" { inherit text; })
+          cfg.agents;
     };
-
-    home.shellAliases = lib.mkIf (cfg.shellAlias != null) {
-      ${cfg.shellAlias} = "claude";
-    };
-
-    home.file =
-      lib.optionalAttrs (cfg.settings != { }) {
-        ".claude/settings.json".source =
-          json.generate "claude-settings.json" cfg.settings;
-      }
-      // lib.optionalAttrs (cfg.memory != null) {
-        ".claude/CLAUDE.md".text = cfg.memory;
-      }
-      // lib.mapAttrs' (name: text:
-        lib.nameValuePair ".claude/commands/${name}.md" { inherit text; })
-        cfg.commands
-      // lib.mapAttrs' (name: text:
-        lib.nameValuePair ".claude/agents/${name}.md" { inherit text; })
-        cfg.agents;
   };
 }

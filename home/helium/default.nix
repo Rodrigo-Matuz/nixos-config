@@ -1,7 +1,7 @@
 { inputs, pkgs, ... }:
 
 let
-  helium = inputs.helium.packages.${pkgs.system}.default;
+  helium = inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
   # Helium is a user application, like Firefox and the other browsers in this

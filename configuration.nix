@@ -53,6 +53,9 @@
       "flakes"
     ];
 
+    # Hard-link identical store files in the background.
+    optimise.automatic = true;
+
     # Automatically clean old Nix store generations once a week.
     gc = {
       automatic = true;
@@ -142,9 +145,6 @@
       "wheel"
     ];
 
-    # Additional packages installed specifically for this user.
-    packages = with pkgs; [];
-
     # Default shell.
     shell = pkgs.zsh;
   };
@@ -176,6 +176,15 @@
 
 
   # ============================================================================
+  # Audio
+  # ============================================================================
+
+  # PipeWire is enabled by its own defaults; rtkit lets it request realtime
+  # scheduling, which avoids audio crackling under load.
+  security.rtkit.enable = true;
+
+
+  # ============================================================================
   # System Packages
   # ============================================================================
 
@@ -184,20 +193,17 @@
   ];
 
   # ============================================================================
-  # Optional Services
+  # Services
   # ============================================================================
 
   services.gnome.gnome-keyring.enable = true;
   security.polkit.enable = true;
-  
-  # ============================================================================
-  # Optional Programs / Services
-  # ============================================================================
 
   services.gvfs.enable = true;
   services.tumbler.enable = true;
-  
-  # # ============================================================================
+
+
+  # ============================================================================
   # NixOS State Version
   # ============================================================================
 

@@ -31,3 +31,6 @@ home/wallpaper/bin/
 
 # Local Resonance test artifacts; supplied via RESONANCE_LOCAL_DEB instead
 .resonance/
+
+# KDE/Dolphin folder metadata
+.directory

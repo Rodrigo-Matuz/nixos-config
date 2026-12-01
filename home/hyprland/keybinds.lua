@@ -273,12 +273,12 @@ hl.bind( "XF86AudioMute",
 )
 
 hl.bind( "XF86AudioNext",
-  hl.dsp.exec_cmd("mpc next"),
+  hl.dsp.exec_cmd("playerctl next"),
   { locked = true, description = d("Next track", "Próxima faixa") }
 )
 
 hl.bind( "XF86AudioPrev",
-  hl.dsp.exec_cmd("mpc prev"),
+  hl.dsp.exec_cmd("playerctl previous"),
   { locked = true, description = d("Previous track", "Faixa anterior") }
 )
 

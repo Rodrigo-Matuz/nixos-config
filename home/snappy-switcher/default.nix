@@ -1,7 +1,7 @@
 { inputs, pkgs, ... }:
 
 let
-  snappy = inputs.snappy-switcher.packages.${pkgs.system}.default;
+  snappy = inputs.snappy-switcher.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
   home.packages = [ snappy ];
