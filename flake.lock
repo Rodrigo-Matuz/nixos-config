@@ -59,11 +59,11 @@
         "quickshell": "quickshell_2"
       },
       "locked": {
-        "lastModified": 1792170212,
-        "narHash": "sha256-khOw3jLIu/yRRHFD0OcHFT7Xk1GM3PqI64nEX+7H3As=",
+        "lastModified": 1795186933,
+        "narHash": "sha256-aMLuQYNIIWqyBTDj/HsoLrEhjOD/bxUCnoeTktLfPdc=",
         "owner": "Rodrigo-Matuz",
         "repo": "shell",
-        "rev": "5b659baccc54a130283a45f482e078f6c8b74675",
+        "rev": "cb469f6612f109103f2d379f20cebadbd91cdec0",
         "type": "github"
       },
       "original": {
