@@ -289,15 +289,16 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1777288767,
-        "narHash": "sha256-R7yNvYk2af4dVYn32qXaAb5RGzxNQ+H/+cqEP6Q3TPQ=",
-        "owner": "justchokingaround",
+        "lastModified": 1796170087,
+        "narHash": "sha256-xQ427qwR8c9PfWJwuQXWOnG5JYdjCS8hJzlmxLlA7SY=",
+        "owner": "Rodrigo-Matuz",
         "repo": "jerry",
-        "rev": "ad4329695cb59314fb0a5be5d22f6b7fc5a124ba",
+        "rev": "dc98f26b032541570939ce66015d3d596c3fe4b1",
         "type": "github"
       },
       "original": {
-        "owner": "justchokingaround",
+        "owner": "Rodrigo-Matuz",
+        "ref": "vicinae-backend",
         "repo": "jerry",
         "type": "github"
       }

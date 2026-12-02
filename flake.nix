@@ -85,7 +85,7 @@
     };
 
     jerry = {
-      url = "github:justchokingaround/jerry";
+      url = "github:Rodrigo-Matuz/jerry/vicinae-backend";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
     };
