@@ -1,6 +1,18 @@
 { inputs, pkgs, ... }:
 
 let
+  # Mesa from the SAME nixpkgs Vicinae is built with. Vicinae ships with its
+  # own pinned nixpkgs (older glibc), but by default libglvnd loads the
+  # system Mesa from /run/opengl-driver, which is linked against the newer
+  # system glibc (needs GLIBC_2.43) -- that dlopen fails and Vicinae logs
+  # "EGL not available", falling back to software rendering (which can't
+  # draw the grid selection outline). Pointing libglvnd at a glibc-matched
+  # Mesa fixes it without rebuilding Vicinae (inputs.nixpkgs.follows was
+  # tried and breaks: its `numen` dependency fails to link under a newer
+  # libstdc++). Comes from cache.nixos.org, no local compile.
+  vicinaePkgs = inputs.vicinae.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+  vicinaeMesa = vicinaePkgs.mesa;
+
   hyprKeybinds = inputs.vicinae.lib.${pkgs.stdenv.hostPlatform.system}.mkVicinaeExtension {
     pname = "hypr-keybinds";
     name = "hypr-keybinds";
@@ -56,17 +68,10 @@ in
       environment = {
         USE_LAYER_SHELL = "1";
 
-        # Vicinae aborts/degrades (confirmed: "EGL not available", tested
-        # live on v0.29.0 and v0.29.1) when its Qt Quick OpenGL backend
-        # cannot create an EGL context on this Wayland/AMD session -- not a
-        # stale workaround, still reproduces. Known side effect: custom
-        # QSGMaterialShader-based UI (grid selection/hover outlines, see
-        # SourceBlendRect in vicinae's source) silently doesn't render under
-        # software rendering, since the software scene graph backend has no
-        # path for custom shaders. List-item selection (plain fill rects)
-        # is unaffected. Revisit if the underlying EGL/Wayland setup ever
-        # changes (e.g. a Mesa/driver update, or switching compositors).
-        QT_QUICK_BACKEND = "software";
+        # GPU rendering via a glibc-matched Mesa (see vicinaeMesa above).
+        # Do NOT reintroduce QT_QUICK_BACKEND=software -- that was the old
+        # workaround and it hides the grid selection outline.
+        __EGL_VENDOR_LIBRARY_FILENAMES = "${vicinaeMesa}/share/glvnd/egl_vendor.d/50_mesa.json";
       };
     };
   };
