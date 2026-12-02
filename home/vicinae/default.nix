@@ -19,12 +19,12 @@ let
   jerryAnime = inputs.vicinae.lib.${pkgs.stdenv.hostPlatform.system}.mkVicinaeExtension {
     pname = "vicinae-jerry";
     name = "jerry";
-    version = "unstable-2026-12-01";
+    version = "unstable-2026-12-02b";
     src = pkgs.fetchFromGitHub {
       owner = "Rodrigo-Matuz";
       repo = "vicinae-jerry";
-      rev = "e2e79d9ca881ce9f3a5889e6e4698c43a4d5194e";
-      hash = "sha256-2w903ddg+61vC2c3ogJF3bFO8OLZaxQmD0a/RCVvFz8=";
+      rev = "f99c271cdb4574dee87a4c35d3cced00f0818964";
+      hash = "sha256-q4l6YSrpI8kbSIOUZ1WFXXOHy/HPYPwW5WH1rz5CaCw=";
     };
   };
 
@@ -56,9 +56,16 @@ in
       environment = {
         USE_LAYER_SHELL = "1";
 
-        # Vicinae 0.29.0 aborts when its Qt Quick OpenGL backend cannot
-        # create an EGL context on this Wayland session. Keep the launcher
-        # usable with Qt's software scene-graph backend instead.
+        # Vicinae aborts/degrades (confirmed: "EGL not available", tested
+        # live on v0.29.0 and v0.29.1) when its Qt Quick OpenGL backend
+        # cannot create an EGL context on this Wayland/AMD session -- not a
+        # stale workaround, still reproduces. Known side effect: custom
+        # QSGMaterialShader-based UI (grid selection/hover outlines, see
+        # SourceBlendRect in vicinae's source) silently doesn't render under
+        # software rendering, since the software scene graph backend has no
+        # path for custom shaders. List-item selection (plain fill rects)
+        # is unaffected. Revisit if the underlying EGL/Wayland setup ever
+        # changes (e.g. a Mesa/driver update, or switching compositors).
         QT_QUICK_BACKEND = "software";
       };
     };

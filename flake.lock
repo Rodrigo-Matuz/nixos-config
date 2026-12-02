@@ -289,11 +289,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796170087,
-        "narHash": "sha256-xQ427qwR8c9PfWJwuQXWOnG5JYdjCS8hJzlmxLlA7SY=",
+        "lastModified": 1796186575,
+        "narHash": "sha256-1v7Y4aHvsVyYejsxJDkoC9VBmfSSDX9eLu3LUSC3VpU=",
         "owner": "Rodrigo-Matuz",
         "repo": "jerry",
-        "rev": "dc98f26b032541570939ce66015d3d596c3fe4b1",
+        "rev": "b7e2a03ed5b572794b67a134852bb6a36203a03e",
         "type": "github"
       },
       "original": {
