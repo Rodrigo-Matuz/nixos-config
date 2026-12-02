@@ -1,79 +1,125 @@
-# Matuz Palette — generated TOML (for reference)
+# Matuz Palette — generated TOML (for reference; source of truth is default.nix)
 
-[meta]
-name = "Matuz Palette"
-description = "Dark theme matching the matuz.dev / wallpaper-picker-ui palette"
-variant = "dark"
-inherits = "vicinae-dark"
+[colors.accents]
+blue = "#1e65ff"
+green = "#a4e400"
+magenta = "#fc1a70"
+orange = "#ff4d00"
+purple = "#702ef3"
+red = "#fc1a70"
+yellow = "#ffff87"
+
+[colors."button.primary"]
+background = "#001029"
+foreground = "#f2f6ff"
+
+[colors."button.primary.focus"]
+outline = "#1e65ff"
+
+[colors."button.primary.hover"]
+background = "#073887"
+foreground = "#ffffff"
 
 [colors.core]
 accent = "#1e65ff"
 accent_foreground = "#ffffff"
-background = "#050505"
-foreground = "#fffff0"
-secondary_background = "#151515"
-border = "#3e364f"
+background = "#030a14"
+foreground = "#f2f6ff"
+secondary_background = "#001029"
 
-[colors.accents]
-red = "#fc1a70"
-purple = "#702ef3"
-blue = "#1e65ff"
-orange = "#ff4d00"
-yellow = "#ffff87"
-green = "#a4e400"
+[colors.core.border]
+name = "#073887"
+opacity = 0.55
 
-[colors.text]
-default = "#fffff0"
-muted = "#d8d0e8"
-danger = "#ff4d00"
-success = "#fc1a70"
-placeholder = { name = "#d8d0e8", opacity = 0.6 }
+[colors."grid.item"]
+background = "#001029"
 
-[colors.text.selection]
-background = "#1e65ff"
-foreground = "#ffffff"
+[colors."grid.item.hover".outline]
+name = "#702ef3"
+opacity = 0.9
 
-[colors.text.links]
-default = "#1e65ff"
-visited = "#fc1a70"
+[colors."grid.item.selection"]
+outline = "#1e65ff"
 
 [colors.input]
-border = "#62557d"
+background = "#010a17"
+border_error = "#fc1a70"
 border_focus = "#1e65ff"
-border_error = "#ff4d00"
 
-[colors.button.primary]
-background = "#1f1f1f"
-foreground = "#fffff0"
+[colors.input.border]
+name = "#073887"
+opacity = 0.7
 
-[colors.button.primary.hover]
-background = "#292929"
+[colors."list.item.hover"]
+foreground = "#f2f6ff"
+secondary_foreground = "#9fb6e6"
 
-[colors.button.primary.focus]
-outline = "#1e65ff"
+[colors."list.item.hover".background]
+name = "#073887"
+opacity = 0.35
 
-[colors.list.item.hover]
-background = { name = "#00226b", opacity = 0.25 }
-foreground = "#fffff0"
+[colors."list.item.selection"]
+foreground = "#ffffff"
+secondary_background = "#001029"
+secondary_foreground = "#ffff87"
 
-[colors.list.item.selection]
-background = { name = "#00226b", opacity = 0.50 }
-foreground = "#ccdcff"
-secondary_background = "#00226b"
-secondary_foreground = "#ccdcff"
-
-[colors.grid.item]
-background = "#151515"
-
-[colors.grid.item.hover]
-outline = { name = "#702ef3", opacity = 0.8 }
-
-[colors.grid.item.selection]
-outline = "#1e65ff"
-
-[colors.scrollbars]
-background = { name = "#1e65ff", opacity = 0.2 }
+[colors."list.item.selection".background]
+name = "#073887"
+opacity = 0.8
 
 [colors.loading]
 bar = "#1e65ff"
-spinner = "#1e65ff"
+spinner = "#fc1a70"
+
+[colors.main_window.border]
+name = "#073887"
+opacity = 0.8
+
+[colors."main_window.footer"]
+background = "#010a17"
+
+[colors.scrollbars.background]
+name = "#1e65ff"
+opacity = 0.35
+
+[colors.scrollbars.secondary_background]
+name = "#073887"
+opacity = 0.3
+
+[colors.settings_window.border]
+name = "#073887"
+opacity = 0.8
+
+[colors.shortcut.border]
+name = "#073887"
+opacity = 0.9
+
+[colors.text]
+danger = "#fc1a70"
+default = "#f2f6ff"
+muted = "#9fb6e6"
+success = "#a4e400"
+
+[colors.text.placeholder]
+name = "#9fb6e6"
+opacity = 0.5
+
+[colors."text.links"]
+default = "#1e65ff"
+visited = "#702ef3"
+
+[colors."text.selection"]
+background = "#1e65ff"
+foreground = "#ffffff"
+
+[colors.tooltip]
+background = "#001029"
+border = "#073887"
+foreground = "#f2f6ff"
+
+[meta]
+description = "Navy surfaces with the Matuz red/blue/purple accents"
+inherits = "vicinae-dark"
+name = "Matuz Palette"
+variant = "dark"
+version = 1
