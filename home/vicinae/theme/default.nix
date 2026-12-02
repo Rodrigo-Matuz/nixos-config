@@ -1,126 +1,152 @@
-# Matuz Palette — a dark Vicinae theme
+# Matuz Palette: a dark Vicinae theme
 #
-# Palette (from matuz.dev portfolio + wallpaper-picker-ui):
-#   BG       #050505
-#   Red      #fc1a70
-#   Purple   #702ef3
-#   Blue     #1e65ff
-#   Orange   #ff4d00
-#   Yellow   #ffff87
-#   Green    #a4e400
+# Palette (shared with the rest of the desktop):
+#   Background      #030a14     Red     #fc1a70
+#   Surface         #010a17     Blue    #1e65ff
+#   Raised surface  #001029     Purple  #702ef3
+#   Hover           #073887     Orange  #ff4d00
+#                               Yellow  #ffff87
+#                               Green   #a4e400
+# Window transparency (opacity 0.6 + blur) lives in Vicinae's settings.json.
 #
-# This file returns the theme definition as an attribute set. It is imported
-# by /etc/nixos/home/vicinae/default.nix via `programs.vicinae.themes`, which
-# builds it into ~/.local/share/vicinae/themes/matuz-palette.toml.
+# Vicinae limitation: grid captions (anime title + "Ep. x / y") are always
+# drawn in `text.muted` and do NOT change on selection, so `muted` is chosen
+# to read well everywhere rather than tuned for the selected cover.
+#
+# Returned as an attrset, imported by ../default.nix via
+# `programs.vicinae.themes` -> ~/.local/share/vicinae/themes/matuz-palette.toml.
 
+let
+  bg = "#030a14";
+  surface = "#010a17";
+  raised = "#001029";
+  hover = "#073887";
+
+  red = "#fc1a70";
+  blue = "#1e65ff";
+  purple = "#702ef3";
+  orange = "#ff4d00";
+  yellow = "#ffff87";
+  green = "#a4e400";
+
+  fg = "#f2f6ff"; # near-white, slightly cool to sit on the navy surfaces
+  muted = "#9fb6e6"; # Blue lifted toward white; secondary text + grid captions
+in
 {
-  # Attribute name = theme file name (without the .toml extension).
   matuz-palette = {
     meta = {
       version = 1;
       name = "Matuz Palette";
-      description = "Dark theme matching the matuz.dev / wallpaper-picker-ui palette";
+      description = "Navy surfaces with the Matuz red/blue/purple accents";
       variant = "dark";
-      # Fall back to the built-in Vicinae dark palette for any colour we don't set.
       inherits = "vicinae-dark";
     };
 
     colors = {
-      # --- Core surface -------------------------------------------------
       core = {
-        accent = "#1e65ff";
+        accent = blue;
         accent_foreground = "#ffffff";
-        background = "#050505";
-        foreground = "#fffff0";
-        secondary_background = "#151515";
-        border = "#3e364f";
+        background = bg;
+        foreground = fg;
+        secondary_background = raised;
+        border = { name = hover; opacity = 0.55; };
       };
 
-      # --- Accent palette (the colours you specified) -------------------
+      main_window = {
+        border = { name = hover; opacity = 0.8; };
+      };
+      "main_window.footer" = {
+        background = surface;
+      };
+      settings_window = {
+        border = { name = hover; opacity = 0.8; };
+      };
+
       accents = {
-        red = "#fc1a70";
-        purple = "#702ef3";
-        blue = "#1e65ff";
-        orange = "#ff4d00";
-        yellow = "#ffff87";
-        green = "#a4e400";
+        inherit red blue purple orange yellow green;
+        magenta = red;
       };
 
-      # --- Text ----------------------------------------------------------
+      shortcut = {
+        border = { name = hover; opacity = 0.9; };
+      };
+
+      tooltip = {
+        background = raised;
+        border = hover;
+        foreground = fg;
+      };
+
       text = {
-        default = "#fffff0";
-        muted = "#d8d0e8";
-        danger = "#ff4d00";
-        success = "#fc1a70";
-        placeholder = { name = "#d8d0e8"; opacity = 0.6; };
+        default = fg;
+        inherit muted;
+        danger = red;
+        success = green;
+        placeholder = { name = muted; opacity = 0.5; };
       };
 
       "text.selection" = {
-        background = "#1e65ff";
+        background = blue;
         foreground = "#ffffff";
       };
 
       "text.links" = {
-        default = "#1e65ff";
-        visited = "#fc1a70";
+        default = blue;
+        visited = purple;
       };
 
-      # --- Input fields -------------------------------------------------
       input = {
-        border = "#62557d";
-        border_focus = "#1e65ff";
-        border_error = "#ff4d00";
+        background = surface;
+        border = { name = hover; opacity = 0.7; };
+        border_focus = blue;
+        border_error = red;
       };
 
-      # --- Buttons ------------------------------------------------------
       "button.primary" = {
-        background = "#1f1f1f";
-        foreground = "#fffff0";
+        background = raised;
+        foreground = fg;
       };
-
       "button.primary.hover" = {
-        background = "#292929";
+        background = hover;
+        foreground = "#ffffff";
       };
-
       "button.primary.focus" = {
-        outline = "#1e65ff";
+        outline = blue;
       };
 
-      # --- Lists ---------------------------------------------------------
+      # Lists: hover is a faint wash of the Hover blue, selection the full
+      # Hover blue with white text and a yellow subtitle for a little pop.
       "list.item.hover" = {
-        background = { name = "#00226b"; opacity = 0.25; };
-        foreground = "#fffff0";
+        background = { name = hover; opacity = 0.35; };
+        foreground = fg;
+        secondary_foreground = muted;
       };
-
       "list.item.selection" = {
-        background = { name = "#00226b"; opacity = 0.50; };
-        foreground = "#ccdcff";
-        secondary_background = "#00226b";
-        secondary_foreground = "#ccdcff";
+        background = { name = hover; opacity = 0.8; };
+        foreground = "#ffffff";
+        secondary_background = raised;
+        secondary_foreground = yellow;
       };
 
-      # --- Grid items ----------------------------------------------------
+      # Grid (anime covers): purple outline on hover, blue on selection.
       "grid.item" = {
-        background = "#151515";
+        background = raised;
       };
-
       "grid.item.hover" = {
-        outline = { name = "#702ef3"; opacity = 0.8; };
+        outline = { name = purple; opacity = 0.9; };
       };
-
       "grid.item.selection" = {
-        outline = "#1e65ff";
+        outline = blue;
       };
 
-      # --- Scrollbars ----------------------------------------------------
       scrollbars = {
-        background = { name = "#1e65ff"; opacity = 0.2; };
+        background = { name = blue; opacity = 0.35; };
+        secondary_background = { name = hover; opacity = 0.3; };
       };
 
-      # --- Loading -------------------------------------------------------
       loading = {
-        bar = "#1e65ff";
-        spinner = "#1e65ff";
+        bar = blue;
+        spinner = red;
       };
     };
   };
