@@ -1,0 +1,28 @@
+diff --git a/src/server/src/ui/qml/views/GenericGridView.qml b/src/server/src/ui/qml/views/GenericGridView.qml
+index 06ddfaa2..b379c6f3 100644
+--- a/src/server/src/ui/qml/views/GenericGridView.qml
++++ b/src/server/src/ui/qml/views/GenericGridView.qml
+@@ -299,7 +299,7 @@ Item {
+                                         width: rowItem.cellWidth
+                                         height: titleMetrics.height
+                                         text: cellWrapper.cell?.title ?? ""
+-                                        color: Theme.textMuted
++                                        color: cellWrapper.cellSelected ? Theme.listItemSelectionFg : Theme.textMuted
+                                         font: titleMetrics.font
+                                         elide: Text.ElideRight
+                                         maximumLineCount: 1
+@@ -312,12 +312,12 @@ Item {
+                                         width: rowItem.cellWidth
+                                         height: subtitleMetrics.height
+                                         text: cellWrapper.cell?.subtitle ?? ""
+-                                        color: Theme.textMuted
++                                        color: cellWrapper.cellSelected ? Theme.listItemSecondarySelectionFg : Theme.textMuted
+                                         font: subtitleMetrics.font
+                                         elide: Text.ElideRight
+                                         maximumLineCount: 1
+                                         horizontalAlignment: Text.AlignHCenter
+-                                        opacity: 0.7
++                                        opacity: cellWrapper.cellSelected ? 1 : 0.7
+                                     }
+ 
+                                     DraggableMouseArea {

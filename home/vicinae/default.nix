@@ -50,6 +50,16 @@ in
   programs.vicinae = {
     enable = true;
 
+    # Upstream Vicinae + one local QML patch: grid captions (anime title and
+    # "Ep. x / y") use the list selection text colors when their cover is
+    # selected. Upstream always draws them in text.muted and the theme has
+    # no key for it. Built with Vicinae's own pinned nixpkgs, so only Vicinae
+    # itself compiles locally; all its dependencies stay cached.
+    # Drop the patch if upstream adds grid selection text colors.
+    package = inputs.vicinae.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ./patches/grid-selection-text.patch ];
+    });
+
     # Declarative Hyprland keybind viewer (search for "Show Hyprland Keybinds")
     # and the anime search extension (search for "Search Anime"). jerryBinaryPath
     # preference defaults to "jerry" and is resolved via PATH, so no extra

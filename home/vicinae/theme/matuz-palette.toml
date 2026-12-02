@@ -10,29 +10,26 @@ red = "#fc1a70"
 yellow = "#ffff87"
 
 [colors."button.primary"]
-background = "#001029"
-foreground = "#f2f6ff"
+background = "#181818"
+foreground = "#f2f2f2"
 
 [colors."button.primary.focus"]
 outline = "#1e65ff"
 
 [colors."button.primary.hover"]
-background = "#073887"
+background = "#202020"
 foreground = "#ffffff"
 
 [colors.core]
 accent = "#1e65ff"
 accent_foreground = "#ffffff"
-background = "#030a14"
-foreground = "#f2f6ff"
-secondary_background = "#001029"
-
-[colors.core.border]
-name = "#073887"
-opacity = 0.55
+background = "#050505"
+border = "#202020"
+foreground = "#f2f2f2"
+secondary_background = "#181818"
 
 [colors."grid.item"]
-background = "#001029"
+background = "#181818"
 
 [colors."grid.item.hover".outline]
 name = "#702ef3"
@@ -42,17 +39,14 @@ opacity = 0.9
 outline = "#1e65ff"
 
 [colors.input]
-background = "#010a17"
+background = "#101010"
+border = "#202020"
 border_error = "#fc1a70"
 border_focus = "#1e65ff"
 
-[colors.input.border]
-name = "#073887"
-opacity = 0.7
-
 [colors."list.item.hover"]
-foreground = "#f2f6ff"
-secondary_foreground = "#9fb6e6"
+foreground = "#f2f2f2"
+secondary_foreground = "#a3a3a3"
 
 [colors."list.item.hover".background]
 name = "#073887"
@@ -60,23 +54,22 @@ opacity = 0.35
 
 [colors."list.item.selection"]
 foreground = "#ffffff"
-secondary_background = "#001029"
-secondary_foreground = "#ffff87"
+secondary_background = "#181818"
+secondary_foreground = "#5c93ff"
 
 [colors."list.item.selection".background]
 name = "#073887"
-opacity = 0.8
+opacity = 0.65
 
 [colors.loading]
 bar = "#1e65ff"
 spinner = "#fc1a70"
 
-[colors.main_window.border]
-name = "#073887"
-opacity = 0.8
+[colors.main_window]
+border = "#202020"
 
 [colors."main_window.footer"]
-background = "#010a17"
+background = "#101010"
 
 [colors.scrollbars.background]
 name = "#1e65ff"
@@ -86,9 +79,8 @@ opacity = 0.35
 name = "#073887"
 opacity = 0.3
 
-[colors.settings_window.border]
-name = "#073887"
-opacity = 0.8
+[colors.settings_window]
+border = "#202020"
 
 [colors.shortcut.border]
 name = "#073887"
@@ -96,12 +88,12 @@ opacity = 0.9
 
 [colors.text]
 danger = "#fc1a70"
-default = "#f2f6ff"
-muted = "#9fb6e6"
+default = "#f2f2f2"
+muted = "#a3a3a3"
 success = "#a4e400"
 
 [colors.text.placeholder]
-name = "#9fb6e6"
+name = "#a3a3a3"
 opacity = 0.5
 
 [colors."text.links"]
@@ -113,12 +105,12 @@ background = "#1e65ff"
 foreground = "#ffffff"
 
 [colors.tooltip]
-background = "#001029"
+background = "#181818"
 border = "#073887"
-foreground = "#f2f6ff"
+foreground = "#f2f2f2"
 
 [meta]
-description = "Navy surfaces with the Matuz red/blue/purple accents"
+description = "Black glass with the Matuz red/blue/purple accents"
 inherits = "vicinae-dark"
 name = "Matuz Palette"
 variant = "dark"
