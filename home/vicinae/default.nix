@@ -19,12 +19,12 @@ let
   jerryAnime = inputs.vicinae.lib.${pkgs.stdenv.hostPlatform.system}.mkVicinaeExtension {
     pname = "vicinae-jerry";
     name = "jerry";
-    version = "unstable-2026-12-02b";
+    version = "unstable-2026-12-02c";
     src = pkgs.fetchFromGitHub {
       owner = "Rodrigo-Matuz";
       repo = "vicinae-jerry";
-      rev = "f99c271cdb4574dee87a4c35d3cced00f0818964";
-      hash = "sha256-q4l6YSrpI8kbSIOUZ1WFXXOHy/HPYPwW5WH1rz5CaCw=";
+      rev = "0cb8a0047eae3914c4e322f26f9ea9448e8334fc";
+      hash = "sha256-uliOF/r/mdG84IEh7biVbrTxw8kjnkQxu4nc7DO/5cE=";
     };
   };
 
